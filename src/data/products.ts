@@ -5,7 +5,7 @@ export const PRODUCTS: Product[] = [
     id: 'prod-1',
     slug: 'heavyweight-fleece-hoodie',
     name: 'Heavyweight Fleece Hoodie',
-    price: 125.00,
+    price: 4990,
     description: 'Timeless oversized heavy fleece hoodie built for architectural draping. Designed with dropped shoulders and a double-layered structured hood.',
     details: [
       '450GSM Organic Cotton Fleece',
@@ -61,8 +61,8 @@ export const PRODUCTS: Product[] = [
     id: 'prod-2',
     slug: 'premium-heavyweight-tee',
     name: 'Premium Heavyweight Tee',
-    price: 70.00,
-    originalPrice: 85.00,
+    price: 2490,
+    originalPrice: 2990,
     description: 'A structured, boxy silhouette t-shirt designed from heavy combed cotton. The dense weave provides a clean, rigid drape that holds its shape.',
     details: [
       '280GSM Heavyweight cotton jersey',
@@ -109,7 +109,7 @@ export const PRODUCTS: Product[] = [
     id: 'prod-3',
     slug: 'tailored-wool-pants',
     name: 'Tailored Wool Trousers',
-    price: 165.00,
+    price: 6990,
     description: 'Minimalist tailored trousers in a refined wool blend. Designed with a clean waistband, hook-and-bar closure, and a subtle taper for a modern architectural silhouette.',
     details: [
       'Midweight Wool-Tencel blend fabric',
@@ -154,7 +154,7 @@ export const PRODUCTS: Product[] = [
     id: 'prod-4',
     slug: 'organic-cotton-linen-shirt',
     name: 'Organic Linen Shirt',
-    price: 95.00,
+    price: 3990,
     description: 'An airy linen-cotton button-up shirt featuring a classic resort collar and structured relaxed drape. Breathable and perfect for warm climates.',
     details: [
       '180GSM breathable linen-cotton blend',
@@ -199,7 +199,7 @@ export const PRODUCTS: Product[] = [
     id: 'prod-5',
     slug: 'architectural-knit-sweater',
     name: 'Architectural Knit Sweater',
-    price: 145.00,
+    price: 5990,
     description: 'A heavyweight textured knit sweater designed with architectural ribbing and structured seams. Engineered with organic wool and cotton for a soft yet substantial feel.',
     details: [
       '7-gauge heavy knit construction',
@@ -236,7 +236,7 @@ export const PRODUCTS: Product[] = [
     id: 'prod-6',
     slug: 'minimalist-pleated-shorts',
     name: 'Pleated Linen Shorts',
-    price: 85.00,
+    price: 3490,
     description: 'Minimalist pleated shorts featuring a comfortable partially elasticated waistband and double front pleats for a refined structure.',
     details: [
       '220GSM Linen-cotton blend',

@@ -115,6 +115,12 @@ export const Footer: React.FC = () => {
                   WhatsApp
                 </a>
               </li>
+              <li>
+                <Link href="/admin" className="text-text-primary hover:text-text-secondary transition-colors flex items-center gap-1">
+                  <span>Admin Portal</span>
+                  <span className="text-[9px] font-mono border border-border-muted px-1 py-0.2 text-text-secondary">OPS</span>
+                </Link>
+              </li>
             </ul>
           </div>
 

@@ -51,7 +51,15 @@ export interface Address {
   state: string;
   zip: string;
   country: string;
+  phone?: string;
   isDefault: boolean;
+}
+
+export interface InternalNote {
+  id: string;
+  note: string;
+  date: string;
+  author: string;
 }
 
 export interface Order {
@@ -61,13 +69,14 @@ export interface Order {
   shipping: number;
   discount: number;
   total: number;
-  status: 'placed' | 'processing' | 'shipped' | 'out-for-delivery' | 'delivered';
+  status: 'placed' | 'processing' | 'packed' | 'shipped' | 'out-for-delivery' | 'delivered' | 'cancelled';
   date: string;
   address: Address;
   paymentMethod: string;
   trackingNumber: string;
+  internalNotes?: InternalNote[];
   trackingHistory: {
-    status: 'placed' | 'processing' | 'shipped' | 'out-for-delivery' | 'delivered';
+    status: 'placed' | 'processing' | 'packed' | 'shipped' | 'out-for-delivery' | 'delivered' | 'cancelled';
     date: string;
     description: string;
   }[];

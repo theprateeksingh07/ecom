@@ -20,6 +20,7 @@ interface AuthState {
   setDefaultAddress: (id: string) => void;
   addOrder: (order: Order) => void;
   updateOrderTracking: (orderId: string, status: Order['status'], description: string) => void;
+  addInternalNote: (orderId: string, noteText: string) => void;
 }
 
 // Initial mock addresses for realistic account views
@@ -54,10 +55,10 @@ const INITIAL_ORDERS: Order[] = [
     status: 'delivered',
     paymentMethod: 'Credit Card (ending in 4242)',
     address: INITIAL_ADDRESSES[0],
-    subtotal: 195.00,
+    subtotal: 7480.00,
     shipping: 0.00,
-    discount: 15.00,
-    total: 180.00,
+    discount: 500.00,
+    total: 6980.00,
     trackingNumber: 'TRK-US98728192',
     items: [
       {
@@ -65,10 +66,10 @@ const INITIAL_ORDERS: Order[] = [
           id: 'prod-1',
           slug: 'heavyweight-hoodie',
           name: 'Heavyweight Fleece Hoodie',
-          price: 125.00,
+          price: 4990.00,
           description: 'Timeless oversized heavy fleece hoodie built for architectural draping.',
           details: ['450GSM Organic Cotton Fleece', 'Double-layered spacious hood', 'Kangaroo pocket', 'Pre-shrunk'],
-          images: ['/images/products/hoodie-front.png'],
+          images: ['/images/products/hoodie_charcoal_front.png'],
           colors: [{ name: 'Warm Charcoal', value: '#2A2A2B', imageIndex: 0 }],
           sizes: ['M'],
           category: 'Sweaters',
@@ -90,10 +91,10 @@ const INITIAL_ORDERS: Order[] = [
           id: 'prod-2',
           slug: 'organic-cotton-tshirt',
           name: 'Premium Heavyweight Tee',
-          price: 70.00,
+          price: 2490.00,
           description: 'A structured, boxy silhouette t-shirt designed from heavy combed cotton.',
           details: ['280GSM Heavyweight cotton', 'Thick rib knit collar', 'Boxy drop-shoulder silhouette'],
-          images: ['/images/products/tee-front.png'],
+          images: ['/images/products/tee_white_front.png'],
           colors: [{ name: 'Bone White', value: '#F4F2EE', imageIndex: 0 }],
           sizes: ['M'],
           category: 'T-Shirts',
@@ -114,7 +115,7 @@ const INITIAL_ORDERS: Order[] = [
     trackingHistory: [
       { status: 'placed', date: '2026-06-15T10:30:00Z', description: 'Order received and confirmed' },
       { status: 'processing', date: '2026-06-15T14:15:00Z', description: 'Order packed and prepared for pickup' },
-      { status: 'shipped', date: '2026-06-16T09:00:00Z', description: 'Shipped from distribution warehouse in Portland, OR' },
+      { status: 'shipped', date: '2026-06-16T09:00:00Z', description: 'Shipped from distribution warehouse' },
       { status: 'out-for-delivery', date: '2026-06-18T08:12:00Z', description: 'Out for delivery' },
       { status: 'delivered', date: '2026-06-18T14:45:00Z', description: 'Delivered at front door. Signature received.' }
     ]
@@ -200,6 +201,24 @@ export const useAuthStore = create<AuthState>((set) => ({
             ...order.trackingHistory,
             { status, date, description }
           ]
+        };
+      }
+      return order;
+    })
+  })),
+
+  addInternalNote: (orderId, noteText) => set((state) => ({
+    orders: state.orders.map(order => {
+      if (order.id === orderId) {
+        const newNote = {
+          id: `note-${Date.now()}`,
+          note: noteText,
+          date: new Date().toISOString(),
+          author: 'Admin Operations'
+        };
+        return {
+          ...order,
+          internalNotes: [...(order.internalNotes || []), newNote]
         };
       }
       return order;

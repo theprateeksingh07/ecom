@@ -80,7 +80,7 @@ export const useCartStore = create<CartState>((set, get) => ({
 
   getGiftWrappingTotal: () => {
     const { cart } = get();
-    // Flat rate $5 / packaging fee for gift wrap per item requested
-    return cart.reduce((acc, item) => acc + (item.giftWrapped ? 5.00 * item.quantity : 0), 0);
+    // Flat rate ₹250 / packaging fee for gift wrap per item requested
+    return cart.reduce((acc, item) => acc + (item.giftWrapped ? 250.00 * item.quantity : 0), 0);
   },
 }));

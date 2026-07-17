@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import Link from 'next/link';
 import Image from 'next/image';
+import { formatCurrency } from '@/utils/formatCurrency';
 
 // Form validation schema using Zod
 const checkoutSchema = z.object({
@@ -108,7 +109,7 @@ export default function CheckoutPage() {
   };
 
   // Shipping Calculations
-  const shippingFee = shippingMethod === 'standard' ? 0.00 : 15.00;
+  const shippingFee = shippingMethod === 'standard' ? 0.00 : 500.00;
   const total = subtotal + giftWrapTotal + shippingFee - appliedDiscount;
 
   const handleNextStep = async () => {
@@ -394,7 +395,7 @@ export default function CheckoutPage() {
                         <span className="text-xs text-text-secondary block font-normal mt-0.5">Next Business Day Delivery</span>
                       </div>
                     </div>
-                    <span className="text-xs font-mono font-semibold text-text-primary">$15.00</span>
+                    <span className="text-xs font-mono font-semibold text-text-primary">₹500</span>
                   </label>
                 </div>
               </div>
@@ -591,7 +592,7 @@ export default function CheckoutPage() {
                       {watch('city')}, {watch('state')} {watch('zip')}
                     </p>
                     <p className="text-xs text-text-secondary uppercase font-mono tracking-widest mt-1">
-                      Method: {shippingMethod === 'standard' ? 'Standard Courier (Free)' : 'Express Overnight ($15.00)'}
+                      Method: {shippingMethod === 'standard' ? 'Standard Courier (Free)' : 'Express Overnight (₹500)'}
                     </p>
                   </div>
                   <button
@@ -684,7 +685,7 @@ export default function CheckoutPage() {
                 </div>
                 {/* Price */}
                 <span className="text-xs font-mono text-text-primary flex-shrink-0 font-medium">
-                  ${(item.product.price * item.quantity).toFixed(2)}
+                  {formatCurrency(item.product.price * item.quantity)}
                 </span>
               </div>
             ))}
@@ -741,33 +742,33 @@ export default function CheckoutPage() {
           <div className="space-y-2 text-xs">
             <div className="flex justify-between text-text-secondary">
               <span>Subtotal</span>
-              <span className="font-mono text-text-primary">${subtotal.toFixed(2)}</span>
+              <span className="font-mono text-text-primary">{formatCurrency(subtotal)}</span>
             </div>
 
             {giftWrapTotal > 0 && (
               <div className="flex justify-between text-text-secondary">
                 <span>Gift Wrapping Fee</span>
-                <span className="font-mono text-text-primary">${giftWrapTotal.toFixed(2)}</span>
+                <span className="font-mono text-text-primary">{formatCurrency(giftWrapTotal)}</span>
               </div>
             )}
 
             <div className="flex justify-between text-text-secondary">
               <span>Shipping Fee</span>
               <span className="font-mono text-text-primary">
-                {shippingFee === 0 ? 'FREE' : `$${shippingFee.toFixed(2)}`}
+                {shippingFee === 0 ? 'FREE' : formatCurrency(shippingFee)}
               </span>
             </div>
 
             {appliedDiscount > 0 && (
               <div className="flex justify-between text-emerald-600">
                 <span>Discount Promo</span>
-                <span className="font-mono">-${appliedDiscount.toFixed(2)}</span>
+                <span className="font-mono">-{formatCurrency(appliedDiscount)}</span>
               </div>
             )}
 
             <div className="border-t border-border-muted/60 pt-3 mt-3 flex justify-between text-sm font-semibold text-text-primary">
               <span>Grand Total</span>
-              <span className="font-mono">${total.toFixed(2)}</span>
+              <span className="font-mono">{formatCurrency(total)}</span>
             </div>
           </div>
         </aside>

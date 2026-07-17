@@ -12,6 +12,7 @@ import { useToastStore } from '@/store/toastStore';
 import { Badge } from '@/components/ui/Badge';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { motion } from 'framer-motion';
+import { formatCurrency } from '@/utils/formatCurrency';
 
 interface ProductCardProps {
   product: Product;
@@ -219,7 +220,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             <Link href={`/product/${slug}`}>{name}</Link>
           </h4>
           <span className="text-xs font-mono text-text-primary font-medium flex-shrink-0">
-            ${price.toFixed(2)}
+            {formatCurrency(price)}
           </span>
         </div>
 

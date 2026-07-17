@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { formatCurrency } from '@/utils/formatCurrency';
 
 interface AnimatedPriceProps {
   value: number;
@@ -31,7 +32,7 @@ const AnimatedPrice: React.FC<AnimatedPriceProps> = ({ value }) => {
     return () => controls.stop();
   }, [value, prefersReducedMotion]);
 
-  return <span>${displayValue.toFixed(2)}</span>;
+  return <span>{formatCurrency(displayValue)}</span>;
 };
 
 export const CartDrawer: React.FC = () => {
@@ -152,7 +153,7 @@ export const CartDrawer: React.FC = () => {
                             </Link>
                           </h3>
                           <span className="text-sm font-mono text-text-primary ml-4">
-                            ${(item.product.price * item.quantity).toFixed(2)}
+                            {formatCurrency(item.product.price * item.quantity)}
                           </span>
                         </div>
                         <p className="text-xs text-text-secondary mb-1">
