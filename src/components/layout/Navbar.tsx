@@ -9,6 +9,7 @@ import { useWishlistStore } from '@/store/wishlistStore';
 import { useSearchStore } from '@/store/searchStore';
 import { MegaMenu } from './MegaMenu';
 import { SearchOverlay } from './SearchOverlay';
+import { AnimatePresence, motion } from 'framer-motion';
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -161,11 +162,20 @@ export const Navbar: React.FC = () => {
               aria-label="Open shopping cart"
             >
               <ShoppingBag className="h-4 w-4 stroke-[1.5]" />
-              {cartItemsCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 bg-accent text-bg-primary text-[9px] font-mono font-medium rounded-full h-4 w-4 flex items-center justify-center">
-                  {cartItemsCount}
-                </span>
-              )}
+              <AnimatePresence mode="popLayout">
+                {cartItemsCount > 0 && (
+                  <motion.span
+                    key="cart-badge"
+                    initial={{ scale: 0.6, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.6, opacity: 0 }}
+                    transition={{ type: 'spring', stiffness: 500, damping: 25 }}
+                    className="absolute -top-1.5 -right-1.5 bg-accent text-bg-primary text-[9px] font-mono font-medium rounded-full h-4 w-4 flex items-center justify-center"
+                  >
+                    {cartItemsCount}
+                  </motion.span>
+                )}
+              </AnimatePresence>
             </button>
           </div>
         </div>

@@ -11,6 +11,7 @@ import { useQuickViewStore } from '@/store/quickViewStore';
 import { useToastStore } from '@/store/toastStore';
 import { Badge } from '@/components/ui/Badge';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { motion } from 'framer-motion';
 
 interface ProductCardProps {
   product: Product;
@@ -40,6 +41,44 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     if (!inStock) {
       addToast('This item is currently sold out.', 'error');
       return;
+    }
+
+    // Flyer animation towards cart
+    const imgElement = e.currentTarget.closest('.group')?.querySelector('img');
+    const cartIconElement = document.querySelector('[aria-label="Open shopping cart"]');
+
+    if (imgElement && cartIconElement && !prefersReducedMotion) {
+      const imgRect = imgElement.getBoundingClientRect();
+      const cartRect = cartIconElement.getBoundingClientRect();
+
+      const flyer = document.createElement('img');
+      flyer.src = primaryImage;
+      flyer.style.position = 'fixed';
+      flyer.style.left = `${imgRect.left}px`;
+      flyer.style.top = `${imgRect.top}px`;
+      flyer.style.width = `${imgRect.width}px`;
+      flyer.style.height = `${imgRect.height}px`;
+      flyer.style.zIndex = '9999';
+      flyer.style.objectFit = 'cover';
+      flyer.style.pointerEvents = 'none';
+      flyer.style.transition = 'all 0.75s cubic-bezier(0.16, 1, 0.3, 1)';
+      flyer.style.opacity = '0.75';
+
+      document.body.appendChild(flyer);
+
+      // Force reflow
+      void flyer.offsetWidth;
+
+      flyer.style.left = `${cartRect.left + 8}px`;
+      flyer.style.top = `${cartRect.top + 8}px`;
+      flyer.style.width = '12px';
+      flyer.style.height = '12px';
+      flyer.style.opacity = '0';
+      flyer.style.transform = 'scale(0.15)';
+
+      setTimeout(() => {
+        flyer.remove();
+      }, 750);
     }
 
     // Default to first size and selected color
@@ -84,34 +123,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const hoverImage = images[(activeImageIndex + 1) % images.length] || primaryImage;
 
   return (
-    <div
+    <motion.div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group flex flex-col w-full font-sans select-none"
+      whileHover={!prefersReducedMotion ? { y: -2 } : {}}
+      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+      className="group flex flex-col w-full font-sans select-none border-t border-b border-border-muted/30 py-6 transition-colors"
     >
       {/* Visual Frame */}
-      <div className="aspect-[3/4] relative bg-bg-card border border-border-muted overflow-hidden mb-4">
-        {/* Wishlist Button */}
-        <button
-          type="button"
-          onClick={handleWishlistToggle}
-          className="absolute top-3 right-3 z-25 p-2 bg-bg-card border border-border-muted rounded-full text-text-primary hover:text-red-500 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer shadow-[0_2px_10px_rgba(0,0,0,0.01)]"
-          aria-label={isInWishlist ? "Remove from wishlist" : "Add to wishlist"}
-        >
-          <Heart
-            className={`h-3.5 w-3.5 stroke-[1.5] transition-fill duration-300 ${
-              isInWishlist ? 'fill-red-500 text-red-500 stroke-red-500' : ''
-            }`}
-          />
-        </button>
-
-        {/* Status Badge */}
-        {badge && (
-          <div className="absolute top-3 left-3 z-20">
-            <Badge variant={badge}>{badge}</Badge>
-          </div>
-        )}
-
+      <div className="aspect-[3/4] relative bg-bg-card overflow-hidden w-full" style={{ perspective: '1000px' }}>
         {/* Link to detail */}
         <Link href={`/product/${slug}`} className="block w-full h-full">
           {/* Main Image */}
@@ -122,7 +142,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className={`object-cover transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                isHovered && !prefersReducedMotion ? 'scale-103 opacity-0' : 'scale-100 opacity-100'
+                isHovered && !prefersReducedMotion 
+                  ? 'scale-103 brightness-[0.93] [transform:rotateX(1deg)_translateZ(4px)] opacity-0' 
+                  : 'scale-100 opacity-100'
               }`}
               priority={badge === 'new'}
               unoptimized
@@ -138,7 +160,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className={`object-cover transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  isHovered ? 'scale-103 opacity-100' : 'scale-100 opacity-0'
+                  isHovered 
+                    ? 'scale-103 brightness-[0.93] [transform:rotateX(1deg)_translateZ(4px)] opacity-100' 
+                    : 'scale-100 opacity-0'
                 }`}
                 unoptimized
               />
@@ -146,82 +170,65 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           )}
         </Link>
 
-        {/* Action Layer (Quick Add / Quick View) */}
+        {/* Soft-fade Action Layer (Quick Add / Wishlist / View Details) */}
         <div
-          className={`absolute bottom-0 left-0 right-0 z-20 p-3 bg-gradient-to-t from-bg-primary/90 to-transparent flex gap-2 transition-all duration-300 ${
-            isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
-          } ${prefersReducedMotion ? 'translate-y-0 duration-150' : ''}`}
+          className={`absolute inset-0 z-20 bg-neutral-950/25 backdrop-blur-[2px] flex flex-col items-center justify-end p-6 gap-2.5 transition-opacity duration-300 ${
+            isHovered ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+          }`}
         >
           <button
             type="button"
             onClick={handleQuickAdd}
             disabled={!inStock}
-            className="flex-1 bg-accent text-bg-primary text-[10px] uppercase font-mono tracking-widest py-2.5 flex items-center justify-center gap-1.5 hover:bg-neutral-800 transition-colors disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+            className="w-full bg-[#FAFAF8] text-neutral-950 text-[10px] uppercase font-mono tracking-widest py-3 flex items-center justify-center gap-1.5 hover:bg-neutral-200 transition-colors disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
           >
             <ShoppingBag className="h-3 w-3" />
             Quick Add
           </button>
+          
           <button
             type="button"
-            onClick={handleQuickView}
-            className="bg-bg-card border border-border-muted text-text-primary p-2.5 hover:bg-bg-primary transition-colors cursor-pointer"
-            title="Quick view product"
-            aria-label="Quick view"
+            onClick={handleWishlistToggle}
+            className="w-full border border-[#FAFAF8] text-[#FAFAF8] text-[10px] uppercase font-mono tracking-widest py-3 flex items-center justify-center gap-1.5 hover:bg-[#FAFAF8]/10 transition-colors cursor-pointer"
+            aria-label={isInWishlist ? "Remove from wishlist" : "Add to wishlist"}
           >
-            <Eye className="h-3.5 w-3.5 stroke-[1.5]" />
+            <Heart className={`h-3 w-3 ${isInWishlist ? 'fill-[#FAFAF8]' : ''}`} />
+            {isInWishlist ? 'Saved in Wishlist' : 'Add to Wishlist'}
           </button>
+
+          <Link
+            href={`/product/${slug}`}
+            className="text-[10px] uppercase font-mono tracking-widest text-[#FAFAF8] hover:underline mt-1.5 transition-all text-center block"
+          >
+            View Details
+          </Link>
         </div>
+
+        {/* Status Badge */}
+        {badge && (
+          <div className="absolute top-4 left-4 z-10">
+            <Badge variant={badge}>{badge}</Badge>
+          </div>
+        )}
       </div>
 
-      {/* Product Metadata & Swatches */}
-      <div className="flex flex-col">
-        {/* Top line: Category and Swatches */}
-        <div className="flex items-center justify-between mb-1.5">
-          <span className="text-[10px] font-mono uppercase tracking-widest text-text-secondary">
-            {category}
+      {/* Product Metadata: Title & Price aligned perfectly on the same baseline */}
+      <div className="flex flex-col pt-4">
+        <div className="flex justify-between items-baseline mb-1">
+          <h4 className="text-sm font-light text-text-primary hover:text-text-secondary transition-colors truncate pr-4">
+            <Link href={`/product/${slug}`}>{name}</Link>
+          </h4>
+          <span className="text-xs font-mono text-text-primary font-medium flex-shrink-0">
+            ${price.toFixed(2)}
           </span>
-
-          {/* Color Swatches */}
-          {colors.length > 1 && (
-            <div className="flex gap-1.5 items-center">
-              {colors.map((color) => (
-                <button
-                  key={color.name}
-                  type="button"
-                  onClick={(e) => handleColorChange(e, color.name, color.imageIndex)}
-                  className={`h-2.5 w-2.5 rounded-full border transition-all cursor-pointer ${
-                    selectedColor === color.name
-                      ? 'ring-1 ring-accent ring-offset-1 border-transparent scale-110'
-                      : 'border-neutral-300'
-                  }`}
-                  style={{ backgroundColor: color.value }}
-                  title={color.name}
-                  aria-label={`Select color ${color.name}`}
-                />
-              ))}
-            </div>
-          )}
         </div>
 
-        {/* Bottom line: Title and Price */}
-        <h4 className="text-sm font-medium text-text-primary hover:underline mb-1 leading-tight">
-          <Link href={`/product/${slug}`}>{name}</Link>
-        </h4>
-
-        <div className="flex items-center gap-2 font-mono text-sm font-semibold">
-          {originalPrice ? (
-            <>
-              <span className="text-text-primary">${price.toFixed(2)}</span>
-              <span className="text-text-secondary/50 line-through font-normal text-xs">
-                ${originalPrice.toFixed(2)}
-              </span>
-            </>
-          ) : (
-            <span className="text-text-primary">${price.toFixed(2)}</span>
-          )}
+        {/* Color swatches displayed as bullet-separated text */}
+        <div className="text-[10px] text-text-secondary uppercase tracking-[0.15em] font-mono leading-relaxed truncate">
+          {colors.map((c) => c.name).join(' • ')}
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 export default ProductCard;

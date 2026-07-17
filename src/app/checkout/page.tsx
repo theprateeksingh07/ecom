@@ -44,7 +44,7 @@ export default function CheckoutPage() {
   const addToast = useToastStore((state) => state.addToast);
 
   // States
-  const [step, setStep] = useState<1 | 2 | 3>(1); // 1: Email/Account, 2: Shipping, 3: Payment
+  const [step, setStep] = useState<1 | 2 | 3 | 4>(1); // 1: Shipping (Contact), 2: Delivery (Address), 3: Payment, 4: Review
   const [couponCode, setCouponCode] = useState('');
   const [appliedDiscount, setAppliedDiscount] = useState(0); // in dollars
   const [shippingMethod, setShippingMethod] = useState<'standard' | 'express'>('standard');
@@ -56,6 +56,7 @@ export default function CheckoutPage() {
     handleSubmit,
     setValue,
     watch,
+    trigger,
     formState: { errors, isValid },
   } = useForm<CheckoutFormValues>({
     resolver: zodResolver(checkoutSchema),
@@ -112,22 +113,34 @@ export default function CheckoutPage() {
 
   const handleNextStep = async () => {
     if (step === 1) {
-      // Validate email only
-      if (!errors.email && watch('email')) {
+      // Step 1: Shipping (Contact Info)
+      const isStepValid = await trigger(['email', 'firstName', 'lastName', 'phone']);
+      if (isStepValid) {
         setStep(2);
       } else {
-        addToast('Please enter a valid email address.', 'error');
+        addToast('Please complete your contact info correctly.', 'error');
       }
     } else if (step === 2) {
-      // Validate shipping fields
-      const fields = ['firstName', 'lastName', 'street', 'city', 'state', 'zip', 'phone'];
-      const hasErrors = fields.some((field) => !!errors[field as keyof CheckoutFormValues]);
-      const valuesFilled = fields.every((field) => !!watch(field as keyof CheckoutFormValues));
-
-      if (!hasErrors && valuesFilled) {
+      // Step 2: Delivery (Address & Method)
+      const isStepValid = await trigger(['street', 'city', 'state', 'zip']);
+      if (isStepValid) {
         setStep(3);
       } else {
-        addToast('Please complete all shipping address fields correctly.', 'error');
+        addToast('Please complete all delivery fields correctly.', 'error');
+      }
+    } else if (step === 3) {
+      // Step 3: Payment details validation
+      let isStepValid = true;
+      if (selectedPayment === 'card') {
+        isStepValid = await trigger(['cardNumber', 'cardExpiry', 'cardCvv']);
+      } else if (selectedPayment === 'upi') {
+        isStepValid = await trigger(['upiId']);
+      }
+      
+      if (isStepValid) {
+        setStep(4);
+      } else {
+        addToast('Please fill out your payment details correctly.', 'error');
       }
     }
   };
@@ -206,7 +219,7 @@ export default function CheckoutPage() {
         {/* Left Column: Checkout Multi-step Form */}
         <form onSubmit={handleSubmit(handleFormSubmit)} className="lg:col-span-7 space-y-8">
           {/* Progress Indicators */}
-          <div className="flex items-center gap-4 border-b border-border-muted pb-4 font-mono text-[10px] uppercase tracking-widest text-text-secondary">
+          <div className="flex flex-wrap items-center gap-y-2 gap-x-4 border-b border-border-muted pb-4 font-mono text-[10px] uppercase tracking-widest text-text-secondary select-none">
             <button
               type="button"
               onClick={() => step > 1 && setStep(1)}
@@ -214,7 +227,7 @@ export default function CheckoutPage() {
                 step === 1 ? 'text-text-primary font-bold border-b border-text-primary' : 'hover:text-text-primary'
               }`}
             >
-              01 / Account Info
+              01 / Shipping
             </button>
             <ChevronRight className="h-3 w-3 text-text-secondary/35" />
             <button
@@ -224,25 +237,36 @@ export default function CheckoutPage() {
                 step === 2 ? 'text-text-primary font-bold border-b border-text-primary' : 'hover:text-text-primary'
               }`}
             >
-              02 / Delivery Address
+              02 / Delivery
             </button>
             <ChevronRight className="h-3 w-3 text-text-secondary/35" />
-            <span className={`pb-1 ${step === 3 ? 'text-text-primary font-bold border-b border-text-primary' : ''}`}>
-              03 / Payment Details
+            <button
+              type="button"
+              onClick={() => step > 3 && setStep(3)}
+              className={`pb-1 transition-colors ${
+                step === 3 ? 'text-text-primary font-bold border-b border-text-primary' : 'hover:text-text-primary'
+              }`}
+            >
+              03 / Payment
+            </button>
+            <ChevronRight className="h-3 w-3 text-text-secondary/35" />
+            <span className={`pb-1 ${step === 4 ? 'text-text-primary font-bold border-b border-text-primary' : ''}`}>
+              04 / Review
             </span>
           </div>
 
-          {/* STEP 1: Account / Email Details */}
+          {/* STEP 1: Shipping Details (Contact Info) */}
           {step === 1 && (
             <div className="space-y-4 animate-fade-in">
               <div>
                 <h2 className="text-lg font-light text-text-primary uppercase tracking-wider mb-2">
-                  Customer Information
+                  Customer & Shipping Info
                 </h2>
                 <p className="text-xs text-text-secondary leading-relaxed mb-4">
-                  Check out as a guest. If you want points and saved addresses, you can log in on the account page.
+                  Provide your email and full name. If you have saved profiles, you can log in on the account page.
                 </p>
               </div>
+              
               <Input
                 label="Email Address"
                 placeholder="your.email@domain.com"
@@ -250,24 +274,7 @@ export default function CheckoutPage() {
                 error={errors.email?.message}
                 {...register('email')}
               />
-              <Button
-                type="button"
-                onClick={handleNextStep}
-                variant="primary"
-                className="w-full mt-4"
-              >
-                Continue to Shipping
-              </Button>
-            </div>
-          )}
 
-          {/* STEP 2: Shipping / Delivery Details */}
-          {step === 2 && (
-            <div className="space-y-4 animate-fade-in">
-              <h2 className="text-lg font-light text-text-primary uppercase tracking-wider mb-4">
-                Delivery Address
-              </h2>
-              
               <div className="grid grid-cols-2 gap-4">
                 <Input
                   label="First Name"
@@ -282,6 +289,32 @@ export default function CheckoutPage() {
                   {...register('lastName')}
                 />
               </div>
+
+              <Input
+                label="Phone Number"
+                placeholder="5035550192"
+                type="tel"
+                error={errors.phone?.message}
+                {...register('phone')}
+              />
+
+              <Button
+                type="button"
+                onClick={handleNextStep}
+                variant="primary"
+                className="w-full mt-4"
+              >
+                Continue to Delivery
+              </Button>
+            </div>
+          )}
+
+          {/* STEP 2: Delivery Details (Address & Shipping Method) */}
+          {step === 2 && (
+            <div className="space-y-4 animate-fade-in">
+              <h2 className="text-lg font-light text-text-primary uppercase tracking-wider mb-4">
+                Delivery Address
+              </h2>
 
               <Input
                 label="Street Address"
@@ -325,14 +358,6 @@ export default function CheckoutPage() {
                   />
                 </div>
               </div>
-
-              <Input
-                label="Phone Number"
-                placeholder="5035550192"
-                type="tel"
-                error={errors.phone?.message}
-                {...register('phone')}
-              />
 
               {/* Shipping Delivery Speed */}
               <div className="space-y-3 pt-2">
@@ -503,6 +528,110 @@ export default function CheckoutPage() {
                 <Button
                   type="button"
                   onClick={() => setStep(2)}
+                  variant="secondary"
+                  className="w-1/3"
+                >
+                  Back
+                </Button>
+                <Button
+                  type="button"
+                  onClick={handleNextStep}
+                  variant="primary"
+                  className="flex-grow font-semibold"
+                >
+                  Continue to Review
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* STEP 4: Review Details */}
+          {step === 4 && (
+            <div className="space-y-6 animate-fade-in">
+              <div>
+                <h2 className="text-lg font-light text-text-primary uppercase tracking-wider mb-2">
+                  Review Your Order
+                </h2>
+                <p className="text-xs text-text-secondary leading-relaxed mb-4">
+                  Please review your details before completing your order.
+                </p>
+              </div>
+
+              <div className="border border-border-muted p-6 space-y-5 bg-bg-card text-sm">
+                {/* Contact Summary */}
+                <div className="flex justify-between items-start border-b border-border-muted pb-4">
+                  <div>
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-text-secondary block mb-1">
+                      Contact Information
+                    </span>
+                    <p className="font-medium text-text-primary">{watch('firstName')} {watch('lastName')}</p>
+                    <p className="text-xs text-text-secondary">{watch('email')}</p>
+                    <p className="text-xs text-text-secondary">{watch('phone')}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setStep(1)}
+                    className="text-xs text-text-secondary hover:text-text-primary underline font-mono uppercase tracking-wider"
+                  >
+                    Edit
+                  </button>
+                </div>
+
+                {/* Delivery Summary */}
+                <div className="flex justify-between items-start border-b border-border-muted pb-4">
+                  <div>
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-text-secondary block mb-1">
+                      Delivery Details
+                    </span>
+                    <p className="font-medium text-text-primary">
+                      {watch('street')}
+                      {watch('apartment') ? `, Apt ${watch('apartment')}` : ''}
+                    </p>
+                    <p className="text-xs text-text-secondary">
+                      {watch('city')}, {watch('state')} {watch('zip')}
+                    </p>
+                    <p className="text-xs text-text-secondary uppercase font-mono tracking-widest mt-1">
+                      Method: {shippingMethod === 'standard' ? 'Standard Courier (Free)' : 'Express Overnight ($15.00)'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setStep(2)}
+                    className="text-xs text-text-secondary hover:text-text-primary underline font-mono uppercase tracking-wider"
+                  >
+                    Edit
+                  </button>
+                </div>
+
+                {/* Payment Summary */}
+                <div className="flex justify-between items-start">
+                  <div>
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-text-secondary block mb-1">
+                      Payment Method
+                    </span>
+                    <p className="font-medium text-text-primary uppercase text-xs tracking-wider">
+                      {selectedPayment === 'card' 
+                        ? `Credit Card (ending in ${watch('cardNumber')?.slice(-4) || '4242'})`
+                        : selectedPayment === 'upi'
+                        ? `UPI ID (${watch('upiId') || 'user@upi'})`
+                        : 'Cash on Delivery (COD)'
+                      }
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setStep(3)}
+                    className="text-xs text-text-secondary hover:text-text-primary underline font-mono uppercase tracking-wider"
+                  >
+                    Edit
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex gap-3 pt-4">
+                <Button
+                  type="button"
+                  onClick={() => setStep(3)}
                   variant="secondary"
                   className="w-1/3"
                 >

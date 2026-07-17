@@ -1,13 +1,38 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, animate } from 'framer-motion';
 import { X, Plus, Minus, Trash2, Gift, ShoppingBag } from 'lucide-react';
 import { useCartStore } from '@/store/cartStore';
 import { Button } from '@/components/ui/Button';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+
+interface AnimatedPriceProps {
+  value: number;
+}
+
+const AnimatedPrice: React.FC<AnimatedPriceProps> = ({ value }) => {
+  const [displayValue, setDisplayValue] = useState(value);
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setDisplayValue(value);
+      return;
+    }
+    
+    const controls = animate(displayValue, value, {
+      duration: 0.6,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (latest) => setDisplayValue(latest),
+    });
+    return () => controls.stop();
+  }, [value, prefersReducedMotion]);
+
+  return <span>${displayValue.toFixed(2)}</span>;
+};
 
 export const CartDrawer: React.FC = () => {
   const {
@@ -247,7 +272,7 @@ export const CartDrawer: React.FC = () => {
                   <div className="flex justify-between text-xs text-text-secondary">
                     <span>Subtotal</span>
                     <span className="font-mono text-text-primary">
-                      ${subtotal.toFixed(2)}
+                      <AnimatedPrice value={subtotal} />
                     </span>
                   </div>
                   {giftWrapTotal > 0 && (
@@ -256,7 +281,7 @@ export const CartDrawer: React.FC = () => {
                         <Gift className="h-3 w-3" /> Packaging Gift Wrap
                       </span>
                       <span className="font-mono text-text-primary">
-                        ${giftWrapTotal.toFixed(2)}
+                        <AnimatedPrice value={giftWrapTotal} />
                       </span>
                     </div>
                   )}
@@ -268,7 +293,7 @@ export const CartDrawer: React.FC = () => {
                   </div>
                   <div className="border-t border-border-muted/50 my-2 pt-2 flex justify-between text-sm font-medium text-text-primary">
                     <span>Est. Total</span>
-                    <span className="font-mono">${total.toFixed(2)}</span>
+                    <span className="font-mono"><AnimatedPrice value={total} /></span>
                   </div>
                 </div>
 
