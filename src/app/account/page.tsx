@@ -5,7 +5,9 @@ import { useAuthStore } from '@/store/authStore';
 import { useWishlistStore } from '@/store/wishlistStore';
 import { useCartStore } from '@/store/cartStore';
 import { useToastStore } from '@/store/toastStore';
+import { Product } from '@/types';
 import { PRODUCTS } from '@/data/products';
+import { formatCurrency } from '@/utils/formatCurrency';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { ShoppingBag, MapPin, Heart, RefreshCw, Award, LogOut, Check, ChevronRight, X, Calendar } from 'lucide-react';
@@ -341,7 +343,7 @@ export default function AccountPage() {
                         </div>
                         <div>
                           <span className="text-text-secondary block">Total Paid</span>
-                          <span className="text-text-primary font-semibold">${order.total.toFixed(2)}</span>
+                          <span className="text-text-primary font-semibold">{formatCurrency(order.total)}</span>
                         </div>
                         <div>
                           <span className="text-text-secondary block">Courier Status</span>
@@ -377,7 +379,7 @@ export default function AccountPage() {
                               </p>
                             </div>
                             <span className="text-xs font-mono text-text-primary font-medium">
-                              ${(item.product.price * item.quantity).toFixed(2)}
+                              {formatCurrency(item.product.price * item.quantity)}
                             </span>
                           </div>
                         ))}
@@ -558,7 +560,7 @@ export default function AccountPage() {
                       <h4 className="text-xs font-semibold text-text-primary truncate">
                         <Link href={`/product/${product.slug}`} className="hover:underline">{product.name}</Link>
                       </h4>
-                      <span className="text-xs font-mono font-medium text-text-secondary">${product.price.toFixed(2)}</span>
+                      <span className="text-xs font-mono font-medium text-text-secondary">{formatCurrency(product.price)}</span>
                     </div>
                   ))}
                 </div>

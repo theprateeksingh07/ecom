@@ -8,6 +8,7 @@ import { PRODUCTS } from '@/data/products';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { formatCurrency } from '@/utils/formatCurrency';
 
 export const SearchOverlay: React.FC = () => {
   const {
@@ -230,7 +231,7 @@ export const SearchOverlay: React.FC = () => {
                               {product.name}
                             </h4>
                             <span className="text-sm font-mono text-text-primary">
-                              ${product.price.toFixed(2)}
+                              {formatCurrency(product.price)}
                             </span>
                           </Link>
                         ))}

@@ -6,6 +6,7 @@ import { SlidersHorizontal, Grid2X2, Grid3X3, X, RotateCcw } from 'lucide-react'
 import { PRODUCTS, CATEGORIES } from '@/data/products';
 import { ProductCard } from '@/components/product/ProductCard';
 import { Button } from '@/components/ui/Button';
+import { formatCurrency } from '@/utils/formatCurrency';
 
 const Grid4: React.FC = () => (
   <svg
@@ -51,7 +52,7 @@ const ShopContent: React.FC = () => {
 
   // Filter States
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
-  const [maxPrice, setMaxPrice] = useState(200);
+  const [maxPrice, setMaxPrice] = useState(15000);
   const [selectedColors, setSelectedColors] = useState<string[]>([]);
   const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
   const [inStockOnly, setInStockOnly] = useState(false);
@@ -258,13 +259,13 @@ const ShopContent: React.FC = () => {
               <h3 className="text-[10px] font-mono uppercase tracking-widest text-text-secondary">
                 Max Price
               </h3>
-              <span className="text-xs font-mono font-medium">${maxPrice}</span>
+              <span className="text-xs font-mono font-medium">{formatCurrency(maxPrice)}</span>
             </div>
             <input
               type="range"
-              min="50"
-              max="200"
-              step="5"
+              min="2000"
+              max="15000"
+              step="500"
               value={maxPrice}
               onChange={(e) => setMaxPrice(parseInt(e.target.value))}
               className="w-full accent-accent bg-border-muted h-[2px] cursor-pointer"

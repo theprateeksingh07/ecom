@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Heart, ShoppingBag, Truck, Check, HelpCircle, Sparkles, Star, ChevronRight, Play, Plus, Minus, X } from 'lucide-react';
-import { Product, CartItem } from '@/types';
+import { Product, CartItem, Review } from '@/types';
 import { PRODUCTS, SIZE_CHART, FIT_GUIDE_TEXT } from '@/data/products';
 import { useCartStore } from '@/store/cartStore';
 import { useWishlistStore } from '@/store/wishlistStore';
@@ -15,6 +15,7 @@ import { Accordion } from '@/components/ui/Accordion';
 import { ProductCard } from './ProductCard';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { motion, AnimatePresence } from 'framer-motion';
+import { formatCurrency } from '@/utils/formatCurrency';
 
 interface ProductClientPageProps {
   product: Product;
@@ -380,11 +381,11 @@ export const ProductClientPage: React.FC<ProductClientPageProps> = ({ product })
           {/* Price Tag */}
           <div className="flex items-center gap-3 border-y border-border-muted py-4">
             <span className="text-2xl font-mono font-semibold text-text-primary">
-              ${price.toFixed(2)}
+              {formatCurrency(price)}
             </span>
             {originalPrice && (
               <span className="text-lg font-mono text-text-secondary/50 line-through font-normal">
-                ${originalPrice.toFixed(2)}
+                {formatCurrency(originalPrice)}
               </span>
             )}
             {badge && (
