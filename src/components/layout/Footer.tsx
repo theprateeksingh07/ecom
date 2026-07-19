@@ -154,6 +154,42 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
+        {/* Social Media Frosted Buttons */}
+        <div className="flex items-center justify-between border-t border-border-muted pt-8 pb-4">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-text-secondary">
+            Connect & Follow
+          </span>
+          <div className="flex items-center gap-3">
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-icon text-text-primary text-xs font-mono font-medium hover:text-text-primary"
+              aria-label="Instagram"
+            >
+              IG
+            </a>
+            <a
+              href="https://twitter.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-icon text-text-primary text-xs font-mono font-medium hover:text-text-primary"
+              aria-label="Twitter / X"
+            >
+              X
+            </a>
+            <a
+              href="https://pinterest.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-icon text-text-primary text-xs font-mono font-medium hover:text-text-primary"
+              aria-label="Pinterest"
+            >
+              PT
+            </a>
+          </div>
+        </div>
+
         {/* Bottom Row */}
         <div className="border-t border-border-muted pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[9px] uppercase tracking-widest text-text-secondary/60">
           <div>

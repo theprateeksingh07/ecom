@@ -26,7 +26,7 @@ export const Navbar: React.FC = () => {
   // Monitor scroll for subtle shadow/backing change
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 10) {
+      if (window.scrollY > 25) {
         setIsScrolled(true);
       } else {
         setIsScrolled(false);
@@ -45,10 +45,10 @@ export const Navbar: React.FC = () => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-[500] transition-all duration-300 border-b ${
+        className={`fixed top-0 left-0 right-0 z-[500] transition-all duration-300 ${
           isScrolled
-            ? 'bg-bg-primary/85 backdrop-blur-md border-border-muted/80 shadow-[0_2px_10px_rgba(0,0,0,0.01)]'
-            : 'bg-transparent border-transparent'
+            ? 'glass-nav border-b border-border-muted/80 shadow-[0_4px_30px_rgba(0,0,0,0.03)]'
+            : 'bg-transparent border-b border-transparent'
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-12 h-16 flex items-center justify-between font-sans">

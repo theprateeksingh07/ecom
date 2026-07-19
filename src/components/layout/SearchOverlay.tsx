@@ -94,7 +94,7 @@ export const SearchOverlay: React.FC = () => {
             animate={!prefersReducedMotion ? { y: 0 } : { opacity: 1 }}
             exit={!prefersReducedMotion ? { y: '-100%' } : { opacity: 0 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed top-0 left-0 right-0 bg-bg-primary border-b border-border-muted z-[991] shadow-sm flex flex-col pt-24 pb-12 px-6 sm:px-12"
+            className="fixed top-0 left-0 right-0 glass-modal border-b border-border-muted z-[991] shadow-xl flex flex-col pt-24 pb-12 px-6 sm:px-12"
             role="dialog"
             aria-modal="true"
             aria-label="Search Catalog"

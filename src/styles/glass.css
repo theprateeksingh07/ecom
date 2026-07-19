@@ -1,0 +1,148 @@
+/* NOVAIRE Atelier — Luxury Glass Design System (Selective Frosted UI) */
+
+:root {
+  --glass-bg: rgba(250, 250, 248, 0.72);
+  --glass-bg-hover: rgba(250, 250, 248, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.45);
+  --glass-border-hover: rgba(255, 255, 255, 0.65);
+  --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  --glass-blur: 18px;
+  --glass-radius: 18px;
+  --glass-duration: 350ms;
+  --glass-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Glass Floating Navbar */
+.glass-nav {
+  background: linear-gradient(180deg, rgba(250, 250, 248, 0.85), rgba(250, 250, 248, 0.70));
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  border-bottom: 1px solid rgba(236, 234, 230, 0.75);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+  transition: background var(--glass-duration) var(--glass-ease),
+              border-color var(--glass-duration) var(--glass-ease),
+              box-shadow var(--glass-duration) var(--glass-ease),
+              backdrop-filter var(--glass-duration) var(--glass-ease);
+}
+
+/* Glass Drawer (Cart, Search, Quick View) */
+.glass-drawer {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(250, 250, 248, 0.88));
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border-left: 1px solid rgba(236, 234, 230, 0.8);
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Glass Modal Dialogs */
+.glass-modal {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(250, 250, 248, 0.90));
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(236, 234, 230, 0.8);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+}
+
+/* Glass Floating Panel */
+.glass-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(250, 250, 248, 0.55));
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(236, 234, 230, 0.8);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* Glass Status Chip / Badge */
+.glass-chip {
+  background: rgba(250, 250, 248, 0.65);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  border: 1px solid rgba(236, 234, 230, 0.7);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+/* Glass Floating Toolbar */
+.glass-toolbar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(250, 250, 248, 0.6));
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(236, 234, 230, 0.8);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+/* Glass Popover / Dropdown */
+.glass-dropdown {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(250, 250, 248, 0.90));
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(236, 234, 230, 0.8);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.1);
+}
+
+/* Glass Toast Notification */
+.glass-toast {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(250, 250, 248, 0.90));
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(236, 234, 230, 0.8);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Glass Circular Icon Button */
+.glass-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: transform var(--glass-duration) var(--glass-ease),
+              background var(--glass-duration) var(--glass-ease),
+              border-color var(--glass-duration) var(--glass-ease),
+              box-shadow var(--glass-duration) var(--glass-ease);
+}
+
+.glass-icon:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.12));
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Glass Secondary Button */
+.glass-btn-secondary {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(250, 250, 248, 0.45));
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(236, 234, 230, 0.8);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  transition: transform var(--glass-duration) var(--glass-ease),
+              background var(--glass-duration) var(--glass-ease),
+              border-color var(--glass-duration) var(--glass-ease),
+              box-shadow var(--glass-duration) var(--glass-ease);
+}
+
+.glass-btn-secondary:hover {
+  transform: translateY(-2px) scale(1.02);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(250, 250, 248, 0.70));
+  border-color: var(--text-primary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Legacy Browser Fallback */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-nav { background: rgba(250, 250, 248, 0.96); }
+  .glass-drawer { background: rgba(255, 255, 255, 0.98); }
+  .glass-modal { background: rgba(255, 255, 255, 0.98); }
+  .glass-panel { background: rgba(255, 255, 255, 0.95); }
+  .glass-chip { background: rgba(250, 250, 248, 0.95); }
+  .glass-toolbar { background: rgba(255, 255, 255, 0.96); }
+  .glass-dropdown { background: rgba(255, 255, 255, 0.98); }
+  .glass-toast { background: rgba(255, 255, 255, 0.98); }
+  .glass-btn-secondary { background: rgba(250, 250, 248, 0.95); }
+}

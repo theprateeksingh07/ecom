@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../styles/glass.css";
 
 :root {
   --bg-primary: #FAFAF8;
@@ -75,13 +76,23 @@ body {
 
 /* Keyboard focus accessibility */
 :focus-visible {
-  outline: 1.5px solid var(--accent);
+  outline: 2px solid var(--text-primary);
   outline-offset: 2px;
 }
 
 /* Remove default focus outline on click if not focus-visible */
 :focus:not(:focus-visible) {
   outline: none;
+}
+
+/* Reduced motion accessibility override */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Premium utilities */

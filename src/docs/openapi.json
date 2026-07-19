@@ -1,0 +1,40 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "NOVAIRE Atelier Platform API",
+    "version": "1.0.0",
+    "description": "Production REST API for luxury fashion catalog, checkout, orders, and inventory reservations."
+  },
+  "paths": {
+    "/api/v1/products": {
+      "get": {
+        "summary": "List catalog products",
+        "responses": {
+          "200": { "description": "Returns array of catalog products" }
+        }
+      }
+    },
+    "/api/v1/orders": {
+      "get": {
+        "summary": "Get customer orders",
+        "responses": {
+          "200": { "description": "Returns customer orders list" }
+        }
+      },
+      "post": {
+        "summary": "Create new order",
+        "responses": {
+          "201": { "description": "Order created successfully" }
+        }
+      }
+    },
+    "/api/v1/checkout/reserve": {
+      "post": {
+        "summary": "Lock 15-minute inventory reservation for checkout",
+        "responses": {
+          "200": { "description": "Reservation token created" }
+        }
+      }
+    }
+  }
+}

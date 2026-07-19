@@ -7,7 +7,7 @@ import { useMagnetic } from '@/hooks/useMagnetic';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'link';
+  variant?: 'primary' | 'secondary' | 'outline' | 'link' | 'glass';
   size?: 'sm' | 'md' | 'lg';
   isLoading?: boolean;
   isMagnetic?: boolean;
@@ -38,6 +38,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       primary: 'bg-accent text-bg-primary hover:bg-neutral-800 active:bg-neutral-900 rounded-none',
       secondary: 'bg-bg-card text-text-primary border border-border-muted hover:bg-bg-primary active:bg-neutral-100 rounded-none',
       outline: 'bg-transparent text-text-primary border border-text-primary hover:bg-text-primary hover:text-bg-primary active:bg-neutral-900 rounded-none',
+      glass: 'glass-btn-secondary text-text-primary border border-border-muted rounded-none',
       link: 'bg-transparent text-text-primary hover:underline p-0 border-0 h-auto w-auto inline font-normal',
     };
 
