@@ -11,9 +11,9 @@
 
   --glass-shadow:
     0 8px 32px rgba(0, 0, 0, 0.10),
-    inset 0 1px 0 rgba(255, 255, 255, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
     inset 0 -1px 0 rgba(255, 255, 255, 0.10),
-    inset 0 0 18px 9px rgba(255, 255, 255, 0.90);
+    inset 0 0 14px 6px rgba(255, 255, 255, 0.55);
 
   --glass-duration: 350ms;
   --glass-ease: cubic-bezier(0.16, 1, 0.3, 1);
